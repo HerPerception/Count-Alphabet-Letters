@@ -3,7 +3,7 @@
 package main
 
 import (
-	"errors"
+	"fmt"
 	"testing"
 )
 
@@ -13,26 +13,26 @@ func TestCalculateDiscount(t *testing.T) {
 		price           float64
 		discountPercent float64
 		wantResult      float64
-		errString       string
+		errMessage      error
 		wantErr         bool
 	}{
 		{name: "Standard discount", price: 100.0, discountPercent: 15.0, wantResult: 85.0, wantErr: false},
 		{name: "No discount", price: 50.0, discountPercent: 0.0, wantResult: 50.0, wantErr: false},
 		{name: "Full discount", price: 75.0, discountPercent: 100.0, wantResult: 0.0, wantErr: false},
 		{name: "Floating-point precision", price: 10.25, discountPercent: 15, wantResult: 8.71, wantErr: false},
-		{name: "Rounding down", price: 19.99, discountPercent: 7.5, wantResult: 2.67, wantErr: false},
+		{name: "Rounding down", price: 19.99, discountPercent: 7.5, wantResult: 18.49, wantErr: false},
 		{name: "Zero price", price: 0.0, discountPercent: 20.0, wantResult: 0.0, wantErr: false},
-		{name: "Negative discount", price: 100.0, discountPercent: -5.0, wantResult: 0.0, errString: "discount must be between 0 and 100", wantErr: true},
-		{name: "Excessive discount", price: 100.0, discountPercent: 105.0, wantResult: 0.0, errString: "discount must be between 0 and 100", wantErr: true},
+		{name: "Negative discount", price: 100.0, discountPercent: -5.0, wantResult: 0.0, errMessage: fmt.Errorf("discount must be between 0 and 100"), wantErr: true},
+		{name: "Excessive discount", price: 100.0, discountPercent: 105.0, wantResult: 0.0, errMessage: fmt.Errorf("discount must be between 0 and 100"), wantErr: true},
 	}
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
 			got, err := CalculateDiscount(tt.price, tt.discountPercent)
-			if (tt.wantErr && err == nil) || err.Error() != tt.errString{
-				t.Errorf("%s: Expected error: %s, got %e", tt.name, tt.errString, err)
+			if (tt.wantErr && err == nil) && err != tt.errMessage {
+				t.Errorf("%s: Expected error: %s, got %e", tt.name, tt.errMessage, err)
 			}
-			if (got-tt.wantResult) > 1e-9 {
+			if (got - tt.wantResult) > 1e-9 {
 				t.Errorf("%s: Expected %.2f, got %.f", tt.name, tt.wantResult, got)
 			}
 		})
