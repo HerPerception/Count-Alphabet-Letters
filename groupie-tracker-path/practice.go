@@ -16,7 +16,7 @@ type Movie struct {
 	Year int `json:"year,omitempty"`
 }
 
-func main() {
+func Marshal() {
 	m := Movie{
 		Title:  "The Matrix",
 		Budget: 63000000,

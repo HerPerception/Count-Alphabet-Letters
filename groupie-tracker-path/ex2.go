@@ -17,7 +17,7 @@ type Artist struct {
 	Relations    string   `json:"relations"`
 }
 
-func main() {
+func Json() {
 	resp, err := http.Get("https://groupietrackers.herokuapp.com/api/artists")
 	if err != nil {
 		fmt.Println("Error:", err)

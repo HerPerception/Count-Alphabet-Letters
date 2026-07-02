@@ -5,7 +5,8 @@ import (
 	"io"
 	"net/http"
 )
-func main(){
+
+func main() {
 	resp, err := http.Get("https://groupietrackers.herokuapp.com/api/artists")
 	if err != nil {
 		fmt.Println(err)
