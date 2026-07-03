@@ -12,7 +12,7 @@ type User struct {
 	Admin bool   `json:"-"` // Ignores this field in JSON
 }
 
-func main() {
+func Marshal() {
 	u := User{Name: "Alice", Age: 30, Admin: true}
 
 	// Marshal returns a byte slice ([]byte) and an error
