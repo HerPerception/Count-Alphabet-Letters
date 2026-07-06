@@ -17,7 +17,7 @@ func TestMakeBanner(t *testing.T) {
 		{name: "Returns Correct CharCount", filename: "standard.txt", wantErr: false},
 		{name: "Invalid banner content", filename: "empty.txt", wantErr: true},
 		{name: "Length of each slice is 8", filename: "shadow.txt", wantErr: false},
-		{name: "All printable characters present", filename: "standard.txt", wantErr: false},
+		{name: "All printable characters present", filename: "thinkertoy.txt", wantErr: false},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {

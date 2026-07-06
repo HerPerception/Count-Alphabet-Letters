@@ -33,7 +33,9 @@ func main() {
 		fmt.Println(err)
 		return
 	}
-	text := "Hello\n\nthere"
+	text := "Hello"
 	result, err := ArtGenerator(text, banner)
+	lines := strings.Split(result, "\n")
+	fmt.Println(len(lines))
 	fmt.Println(result)
 }

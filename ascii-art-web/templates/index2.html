@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <form action="/ascii-art" method="post">
+        <label>enter text</label>
+        <textarea name="text" id="text"></textarea>
+        <input type="radio" name="banner" value="standard">Standard
+        <input type="radio" name="banner" value="shadow">Shadow
+        <input type="radio" name="banner" value="thinkertoy">Thinkertoy
+
+        <button type="submit">Generate</button>
+    </form>
+
+        <pre>{{.Result}}</pre>
+       <a href="ascii-switch?text={{.text}}&banner=standard" class="{{if eq .Banner}}active{{end}}">Standard</a>
+        <a href="ascii-switch?text={{.text}}&banner=shadow"
+         class="{{if eq .Banner}}active{{end}}">Shadow</a>
+          <a href="ascii-switch?text={{.text}}&banner=thinkertoy"
+          class="{{if eq .Banner}}active{{end}}">Thinkertoy</a>
+
+</body>
+</html>

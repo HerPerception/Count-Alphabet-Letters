@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ASCII Art Web</title>
+
+    <style>
+
+    </style>
+
+</head>
+<body>
+    <h1 class="heading">ASCII Art Generator</h1>
+
+    <form action="ascii-art" method="post">
+        <textarea 
+            name="text" 
+            placeholder="Write Something">
+            {{.Text}}
+        </textarea>
+
+        {{if .Error}}
+        {{.Error}}
+        {{end}}
+
+        <br>
+        <br>
+
+        <label>
+            <input type="radio"
+            name="banner"
+            value="standard"
+            checked>
+            Standard
+        </label>
+
+        <label>
+            <input type="radio"
+            name="banner"
+            value="shadow">
+            Shadow
+        </label>
+
+        <label>
+            <input type="radio"
+            name="banner"
+            value="thinkertoy">
+            Thinkertoy
+        </label>
+
+        <br>
+        <br>
+
+        <button type="submit">
+            Generate
+        </button>
+    </form>
+    
+    {{if .Result}}
+    <h2>Result</h2> 
+    <pre>{{.Result}}</pre>
+    <br>
+    <a href="ascii-switch?text={{.text}}&banner=standard"
+    class="{{if eq .Banner}}active{{end}}">Standard</a>
+    <a href="ascii-switch?text={{.text}}&banner=shadow"
+    class="{{if eq .Banner}}active{{end}}">Shadow</a>
+    <a href="ascii-switch?text={{.text}}&banner=thinkertoy"
+    class="{{if eq .Banner}}active{{end}}">Thinkertoy</a>
+
+    {{end}}
+
+</body>
+</html>

@@ -25,5 +25,6 @@ func ArtGenerator(text string, banner map[rune][]string) (string, error) {
 			result = append(result, builder.String())
 		}
 	}
+	
 	return strings.Join(result, "\n"), nil
 }
