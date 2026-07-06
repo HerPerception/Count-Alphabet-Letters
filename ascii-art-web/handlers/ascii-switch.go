@@ -2,6 +2,7 @@ package handlers
 
 import (
 	"ascii-art-web/ascii"
+	"log"
 	"net/http"
 )
 
@@ -34,6 +35,7 @@ func AsciiswitchHandler(w http.ResponseWriter, r *http.Request) {
 
 	bannerMap, err := ascii.MakeBanner(banner)
 	if err != nil {
+
 		http.Error(w, err.Error(), http.StatusInternalServerError)
 		return
 	}
@@ -44,6 +46,8 @@ func AsciiswitchHandler(w http.ResponseWriter, r *http.Request) {
 
 	err = tmpl.Execute(w, data)
 	if err != nil {
+		log.Println(err)
+
 		http.Error(w, "error serving html template", http.StatusInternalServerError)
 		return
 	}

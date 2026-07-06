@@ -3,6 +3,7 @@ package handlers
 import (
 	"ascii-art-web/ascii"
 	"html/template"
+	"log"
 	"net/http"
 )
 
@@ -13,7 +14,7 @@ type ViewData struct {
 	Error  string
 }
 
-var tmpl = template.Must(template.ParseFiles("templates/index2.html"))
+var tmpl = template.Must(template.ParseFiles("templates/index.html"))
 
 func AsciiHandler(w http.ResponseWriter, r *http.Request) {
 	data := ViewData{}
@@ -53,6 +54,7 @@ func AsciiHandler(w http.ResponseWriter, r *http.Request) {
 
 	err = tmpl.Execute(w, data)
 	if err != nil {
+		log.Println(err)
 		http.Error(w, "error serving html template", http.StatusInternalServerError)
 		return
 	}

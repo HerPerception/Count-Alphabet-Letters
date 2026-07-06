@@ -7,12 +7,11 @@ import (
 )
 
 func main() {
-	mux := http.NewServeMux()
-	mux.HandleFunc("/", handlers.HomeHandler)
-	mux.HandleFunc("/ascii-art", handlers.AsciiHandler)
-	mux.HandleFunc("/ascii-switch", handlers.AsciiswitchHandler)
-
+	// htpp. := http.NewServeMux()
+	http.HandleFunc("/", handlers.HomeHandler)
+	http.HandleFunc("/ascii-art", handlers.AsciiHandler)
+	http.HandleFunc("/ascii-switch", handlers.AsciiswitchHandler)
 	fmt.Println("sever is running on port 8080")
-	http.ListenAndServe(":8080", mux)
+	http.ListenAndServe(":8080", nil)
 
 }

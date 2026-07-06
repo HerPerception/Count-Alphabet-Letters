@@ -6,7 +6,13 @@
     <title>ASCII Art Web</title>
 
     <style>
+        .active{
+            background-color: blue;
+        }
 
+        .heading{
+            background-color: blue;
+        }
     </style>
 
 </head>
@@ -14,14 +20,10 @@
     <h1 class="heading">ASCII Art Generator</h1>
 
     <form action="ascii-art" method="post">
-        <textarea 
-            name="text" 
-            placeholder="Write Something">
-            {{.Text}}
-        </textarea>
+        <textarea name="text" placeholder="Write Something">{{.Text}}</textarea>
 
         {{if .Error}}
-        {{.Error}}
+        <p>{{.Error}}</p>
         {{end}}
 
         <br>
@@ -57,18 +59,22 @@
         </button>
     </form>
     
-    {{if .Result}}
-    <h2>Result</h2> 
-    <pre>{{.Result}}</pre>
-    <br>
-    <a href="ascii-switch?text={{.text}}&banner=standard"
-    class="{{if eq .Banner}}active{{end}}">Standard</a>
-    <a href="ascii-switch?text={{.text}}&banner=shadow"
-    class="{{if eq .Banner}}active{{end}}">Shadow</a>
-    <a href="ascii-switch?text={{.text}}&banner=thinkertoy"
-    class="{{if eq .Banner}}active{{end}}">Thinkertoy</a>
 
-    {{end}}
+
+        {{if .Result}}
+
+        <pre>{{.Result}}</pre>
+
+         <a href="ascii-switch?text={{.Text}}&banner=standard"
+    class="{{if eq .Banner "standard"}}active{{end}}">Standard</a>
+    <a href="ascii-switch?text={{.Text}}&banner=shadow"
+    class="{{if eq .Banner "shadow"}}active{{end}}">Shadow</a>
+    <a href="ascii-switch?text={{.Text}}&banner=thinkertoy"
+    class="{{if eq .Banner "thinkertoy"}}active{{end}}">Thinkertoy</a> 
+        {{end}}
+    
+
+   
 
 </body>
 </html>
