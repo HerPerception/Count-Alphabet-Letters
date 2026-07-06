@@ -16,7 +16,7 @@ func MakeBanner(filename string) (map[rune][]string, error) {
 	}
 	lines := strings.Split(strings.ReplaceAll(string(data), "\r\n", "\n"), "\n")
 	lines = lines[1:]
-	if len(data) == 855 {
+	if len(lines) != 855 {
 		return nil, fmt.Errorf("invalid file content")
 	}
 	bannerMap := make(map[rune][]string)
