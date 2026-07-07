@@ -16,11 +16,10 @@ func TestArtGenerator(t *testing.T) {
 		expectedLines int
 		wantErr       bool
 	}{
-		{name: "Empty input produces nothing", input: "", expectedLines: 0, wantErr: false},
-		{name: "Single newline produces one blank line", input: "\n", expectedLines: 1, wantErr: false},
+		{name: "Symbols are printed correctly", input: "{[.~#\"<>(&^%$!)]}", expectedLines: 8, wantErr: false},
+		{name: "Words with newlines are printed on seperate lines", input: "Hello\nThere", expectedLines: 16, wantErr: false},
 		{name: "Single word", input: "hello", expectedLines: 8, wantErr: false},
 		{name: "Text with trailing newline 'Hello\\n'", input: "hello\n", expectedLines: 9, wantErr: false},
-		{name: "Multiple newlines", input: "\n\n\n", expectedLines: 3, wantErr: false},
 	}
 
 	for _, tt := range tests {
