@@ -3,9 +3,21 @@ package main
 import (
 	"encoding/json"
 	"fmt"
+	"log"
 	"net/http"
 	"time"
 )
+
+type Artist struct {
+	ID           int      `json:"id"`
+	Name         string   `json:"name"`
+	Members      []string `json:"members"`
+	CreationDate int      `json:"creationDate"`
+	FirstAlbum   string   `json:"firstAlbum"`
+	Locations    string   `json:"locations"`
+	ConcertDates string   `json:"concertDates"`
+	Relations    string   `json:"relations"`
+}
 
 type Location struct {
 	ID        int      `json:"id"`
@@ -15,14 +27,14 @@ type LocationWrapper struct {
 	Index []Location `json:"index"`
 }
 type Date struct {
-	ID    int    `json:"id"`
-	Dates string `json:"dates"`
+	ID    int      `json:"id"`
+	Dates []string `json:"dates"`
 }
 type DateWrapper struct {
 	Index []Date `json:"index"`
 }
 type Relation struct {
-	ID            int                 `json:"id"`
+	ID             int                 `json:"id"`
 	DatesLocations map[string][]string `json:"datesLocations"`
 }
 type RelationWrapper struct {
@@ -88,6 +100,7 @@ func fetchDate() error {
 	}
 	return nil
 }
+
 func fetchRelation() error {
 	resp, err := client.Get(relationurl)
 	if err != nil {
@@ -98,9 +111,44 @@ func fetchRelation() error {
 	if resp.StatusCode != http.StatusOK {
 		return fmt.Errorf("%d: %s", resp.StatusCode, http.StatusText(resp.StatusCode))
 	}
-	err = json.NewDecoder(resp.Body).Decode(&dates)
+	err = json.NewDecoder(resp.Body).Decode(&relation)
 	if err != nil {
 		return err
 	}
 	return nil
+}
+
+func fetchAll() error {
+	err := fetchArtist()
+	if err != nil {
+		return err
+	}
+	err = fetchLocation()
+	if err != nil {
+		return err
+	}
+	err = fetchDate()
+	if err != nil {
+		return err
+	}
+	err = fetchRelation()
+	if err != nil {
+		return err
+	}
+	return nil
+}
+
+func main() {
+	if err := fetchAll(); err != nil {
+		log.Fatal(err)
+	}
+
+	http.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
+		if r.URL.Path != "/" {
+			http.Error(w, "Not Found", http.StatusNotFound)
+			return
+		}
+		fmt.Fprintln(w, "Welcome to Groupie Tracker!")
+	})
+	log.Fatal(http.ListenAndServe(":8080", nil))
 }
