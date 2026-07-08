@@ -3,7 +3,6 @@ package main
 import (
 	"encoding/json"
 	"fmt"
-	"log"
 	"net/http"
 	"time"
 )
@@ -138,17 +137,17 @@ func fetchAll() error {
 	return nil
 }
 
-func main() {
-	if err := fetchAll(); err != nil {
-		log.Fatal(err)
-	}
+// func main() {
+// 	if err := fetchAll(); err != nil {
+// 		log.Fatal(err)
+// 	}
 
-	http.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
-		if r.URL.Path != "/" {
-			http.Error(w, "Not Found", http.StatusNotFound)
-			return
-		}
-		fmt.Fprintln(w, "Welcome to Groupie Tracker!")
-	})
-	log.Fatal(http.ListenAndServe(":8080", nil))
-}
+// 	http.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
+// 		if r.URL.Path != "/" {
+// 			http.Error(w, "Not Found", http.StatusNotFound)
+// 			return
+// 		}
+// 		fmt.Fprintln(w, "Welcome to Groupie Tracker!")
+// 	})
+// 	log.Fatal(http.ListenAndServe(":8080", nil))
+// }
