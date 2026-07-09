@@ -1,6 +1,7 @@
 package main
 
 import (
+	"fmt"
 	"log"
 	"net/http"
 )
@@ -12,7 +13,7 @@ func homeHandler(w http.ResponseWriter, r *http.Request) {
 	}
 
 	w.Header().Set("Content-Type", "text/html; charset=utf-8")
-	err = tmpl.ExecuteTemplate(w, "index.html", Artists)
+	err := tmpl.ExecuteTemplate(w, "index.html", Artists)
 	if err != nil {
 		return
 	}
@@ -24,5 +25,7 @@ func main() {
 		log.Fatal(err)
 	}
 	http.HandleFunc("/", homeHandler)
+	http.HandleFunc("/artist/", ArtistHandler)
+	fmt.Println("Started server at port 8080")
 	log.Fatal(http.ListenAndServe(":8080", nil))
 }

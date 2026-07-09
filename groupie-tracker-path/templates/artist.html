@@ -3,21 +3,19 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ASCII Art Generator</title>
+    <title>Groupie Trackers Gallery</title>
     <style>
         body {
             margin: 0;
             padding: 20px;
             font-family: sans-serif;
-            /* Baseline color before the user moves their mouse */
             background-color: goldenrod; 
-            /* Ensures smooth color blending transitions */
             transition: background-color 0.2s ease-out; 
         }
 
         .art-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
             gap: 20px;
             list-style: none;
             padding: 0;
@@ -26,11 +24,16 @@
 
         .art-card {
             background: rgba(255, 255, 255, 0.15);
-            backdrop-filter: blur(5px); /* Elegant glassmorphism look */
+            backdrop-filter: blur(5px); 
             padding: 15px;
             border-radius: 8px;
             text-align: center;
             box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .art-card a {
+            text-decoration: none;
+            color: inherit;
         }
 
         .art-card img {
@@ -38,32 +41,38 @@
             height: auto;
             border-radius: 4px;
         }
+
+        .member-list {
+            list-style: none;
+            padding: 0;
+            margin: 10px 0 0 0;
+            font-size: 0.9em;
+            opacity: 0.8;
+        }
     </style>
 </head>
 <body>
-
-    <ul class="art-grid">
-        {{ range . }}
         <li class="art-card">
-            <img src="{{.Image}}" alt="{{.Name}}">
-            <h3>{{.Name}}</h3>
-            <p>{{.CreationDate}}</p>
+            <!-- Dynamic relative path matching your Go route structure -->
+                <img src="{{.Image}}" alt="{{.Name}}">
+                <h3>{{.Name}}</h3>
+                <p>Created: {{.CreationDate}}</p>
+            </a>
+            
+            <!-- Semantically correct group members block nested safely -->
+            <ul class="member-list">
+                {{ range .Members }}
+                <li>{{ . }}</li>
+                {{ end }}
+            </ul>
         </li>
-        {{end}}
-    </ul>
-
+        <a href="http://localhost:8080">Return to Homepage</a>
     <script>
-        // Track cursor movement to dynamically update background color
         document.addEventListener('mousemove', (e) => {
-            // Find coordinates as percentages of total browser screen size
             const xPercent = Math.round((e.clientX / window.innerWidth) * 100);
             const yPercent = Math.round((e.clientY / window.innerHeight) * 100);
-            
-            // Limit hue mapping to a warm golden/orange spectrum
-            const hue = 35 + (xPercent * 0.15);        // Keeps color between ~35 and ~50 hue
-            const lightness = 50 + (yPercent * 0.15);  // Shifts brightness subtly with vertical movement
-            
-            // Apply HSL style updates programmatically 
+            const hue = 35 + (xPercent * 0.15);        
+            const lightness = 50 + (yPercent * 0.15);  
             document.body.style.backgroundColor = `hsl(${hue}, 75%, ${lightness}%)`;
         });
     </script>

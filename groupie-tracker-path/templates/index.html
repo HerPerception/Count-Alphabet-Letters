@@ -45,9 +45,11 @@
     <ul class="art-grid">
         {{ range . }}
         <li class="art-card">
+            <a href="http://localhost:8080/artist/{{.ID}}">
             <img src="{{.Image}}" alt="{{.Name}}">
             <h3>{{.Name}}</h3>
             <p>{{.CreationDate}}</p>
+            </a>
         </li>
         {{end}}
     </ul>
