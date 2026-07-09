@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ASCII Art Generator</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            font-family: sans-serif;
+            /* Baseline color before the user moves their mouse */
+            background-color: goldenrod; 
+            /* Ensures smooth color blending transitions */
+            transition: background-color 0.2s ease-out; 
+        }
+
+        .art-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 20px;
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .art-card {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(5px); /* Elegant glassmorphism look */
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .art-card img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+
+    <ul class="art-grid">
+        {{ range . }}
+        <li class="art-card">
+            <img src="{{.Image}}" alt="{{.Name}}">
+            <h3>{{.Name}}</h3>
+            <p>{{.CreationDate}}</p>
+        </li>
+        {{end}}
+    </ul>
+
+    <script>
+        // Track cursor movement to dynamically update background color
+        document.addEventListener('mousemove', (e) => {
+            // Find coordinates as percentages of total browser screen size
+            const xPercent = Math.round((e.clientX / window.innerWidth) * 100);
+            const yPercent = Math.round((e.clientY / window.innerHeight) * 100);
+            
+            // Limit hue mapping to a warm golden/orange spectrum
+            const hue = 35 + (xPercent * 0.15);        // Keeps color between ~35 and ~50 hue
+            const lightness = 50 + (yPercent * 0.15);  // Shifts brightness subtly with vertical movement
+            
+            // Apply HSL style updates programmatically 
+            document.body.style.backgroundColor = `hsl(${hue}, 75%, ${lightness}%)`;
+        });
+    </script>
+
+</body>
+</html>

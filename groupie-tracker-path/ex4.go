@@ -9,6 +9,7 @@ import (
 
 type Artist struct {
 	ID           int      `json:"id"`
+	Image        string   `json:"image"`
 	Name         string   `json:"name"`
 	Members      []string `json:"members"`
 	CreationDate int      `json:"creationDate"`
@@ -40,7 +41,7 @@ type RelationWrapper struct {
 	Index []Relation `json:"index"`
 }
 
-var artists []Artist
+var Artists []Artist
 var location LocationWrapper
 var dates DateWrapper
 var relation RelationWrapper
@@ -59,7 +60,7 @@ func fetchArtist() error {
 	if resp.StatusCode != http.StatusOK {
 		return fmt.Errorf("%d: %s", resp.StatusCode, http.StatusText(resp.StatusCode))
 	}
-	err = json.NewDecoder(resp.Body).Decode(&artists)
+	err = json.NewDecoder(resp.Body).Decode(&Artists)
 	if err != nil {
 		return err
 	}

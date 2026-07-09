@@ -1,7 +1,6 @@
 package main
 
 import (
-	"fmt"
 	"log"
 	"net/http"
 )
@@ -11,26 +10,19 @@ func homeHandler(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "Not Found", http.StatusNotFound)
 		return
 	}
-	html := `
-	<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ASCII Art Generator</title>
-</head>
-<body>
-<ul>
-	{{ range . }}
-	<li>{{.Name}}</li>
-	{{end}}
-	</ul>
-</body>
-</html>
-	`
-	fmt.Fprintln(w, html)
+
+	w.Header().Set("Content-Type", "text/html; charset=utf-8")
+	err = tmpl.ExecuteTemplate(w, "index.html", Artists)
+	if err != nil {
+		return
+	}
+	// fmt.Fprintln(w, html)
 }
 func main() {
+	err := fetchAll()
+	if err != nil {
+		log.Fatal(err)
+	}
 	http.HandleFunc("/", homeHandler)
 	log.Fatal(http.ListenAndServe(":8080", nil))
 }
